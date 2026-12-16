@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dajpk6phh7ryg"]
+
+[ext_resource type="Script" uid="uid://5ftf51ibdq14" path="res://Scripts/Player.cs" id="2_dewec"]
+[ext_resource type="Texture2D" uid="uid://djb6pua4rgxuk" path="res://Assets/Player_default.png" id="2_kyqiw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gntrk"]
+radius = 11.0
+height = 40.228577
+
+[node name="Player" type="Area2D" unique_id=387739714]
+light_mask = 2
+scale = Vector2(1.09375, 1)
+script = ExtResource("2_dewec")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=196725061]
+texture = ExtResource("2_kyqiw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=747521904]
+position = Vector2(-14.6285715, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_gntrk")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1694055035]
+position = Vector2(37.485714, 0)

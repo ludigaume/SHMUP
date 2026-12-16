@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dp7e0q5r0xjgb"]
+
+[ext_resource type="Script" uid="uid://c665eccvmwtpy" path="res://Scripts/PopCorn.cs" id="1_0dkpg"]
+[ext_resource type="Texture2D" uid="uid://cywrc8doh3ror" path="res://Assets/PopCorn.png" id="2_0dkpg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sf55l"]
+radius = 24.0
+height = 62.0
+
+[node name="Sprite2D2" type="Area2D" unique_id=785008455]
+light_mask = 3
+script = ExtResource("1_0dkpg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=681450932]
+position = Vector2(1, 0)
+texture = ExtResource("2_0dkpg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2038448139]
+position = Vector2(1, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_sf55l")

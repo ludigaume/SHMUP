@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cla4bxcdrc1ym"]
+
+[ext_resource type="PackedScene" uid="uid://dp7e0q5r0xjgb" path="res://Scenes/Main/PopCorn.tscn" id="1_nb3me"]
+[ext_resource type="PackedScene" uid="uid://rilukry1ee8a" path="res://Scenes/Main/Enemy.tscn" id="2_i4ten"]
+
+[node name="patterns" type="Node2D" unique_id=1668333616]
+
+[node name="Sprite2D2" parent="." unique_id=785008455 instance=ExtResource("1_nb3me")]
+
+[node name="Sprite2D3" parent="." unique_id=779735879 instance=ExtResource("1_nb3me")]
+position = Vector2(76, 0)
+
+[node name="Sprite2D4" parent="." unique_id=286505897 instance=ExtResource("1_nb3me")]
+position = Vector2(154, 0)
+
+[node name="Enemy" parent="." unique_id=2029968737 instance=ExtResource("2_i4ten")]
+position = Vector2(249, 0)

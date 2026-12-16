@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bfws52jytwbcb"]
+
+[ext_resource type="PackedScene" uid="uid://dajpk6phh7ryg" path="res://Scenes/Main/Player.tscn" id="1_idj7w"]
+[ext_resource type="Script" uid="uid://gk6iymkncelf" path="res://Scripts/Main.cs" id="1_kln2b"]
+[ext_resource type="PackedScene" uid="uid://0ua4gec0qs0p" path="res://Scenes/Main/Spotlight.tscn" id="4_rgh2o"]
+[ext_resource type="Texture2D" uid="uid://crptey044xoub" path="res://Assets/Background.jpg" id="5_o8wgc"]
+[ext_resource type="PackedScene" uid="uid://cla4bxcdrc1ym" path="res://Scenes/patterns/patterns1.tscn" id="5_w20t6"]
+
+[node name="Main" type="Node2D" unique_id=667402412]
+position = Vector2(1, 0)
+script = ExtResource("1_kln2b")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2044392420]
+position = Vector2(574.99994, 324.00003)
+scale = Vector2(1.8285714, 1.8514286)
+texture = ExtResource("5_o8wgc")
+
+[node name="Player" parent="." unique_id=911525954 instance=ExtResource("1_idj7w")]
+position = Vector2(355, 155)
+
+[node name="ShootContainer" type="Node2D" parent="." unique_id=274230797]
+
+[node name="EnemyContainer" type="Node2D" parent="." unique_id=587781837]
+
+[node name="patterns" parent="EnemyContainer" unique_id=1668333616 instance=ExtResource("5_w20t6")]
+position = Vector2(1299, 248)
+
+[node name="patterns2" parent="EnemyContainer" unique_id=700608705 instance=ExtResource("5_w20t6")]
+position = Vector2(1657, 446)
+
+[node name="patterns3" parent="EnemyContainer" unique_id=2113843380 instance=ExtResource("5_w20t6")]
+position = Vector2(2047, 141)
+
+[node name="patterns" parent="EnemyContainer/patterns3" unique_id=1075447447 instance=ExtResource("5_w20t6")]
+position = Vector2(512, 163)
+
+[node name="patterns2" parent="EnemyContainer/patterns3" unique_id=1053876408 instance=ExtResource("5_w20t6")]
+position = Vector2(884, 16)
+
+[node name="patterns3" parent="EnemyContainer/patterns3" unique_id=2002100303 instance=ExtResource("5_w20t6")]
+position = Vector2(1172, 304)
+
+[node name="Spotlight2" parent="." unique_id=1497303042 instance=ExtResource("4_rgh2o")]
+position = Vector2(0, 605)
+
+[node name="Spotlight" parent="." unique_id=1629824801 instance=ExtResource("4_rgh2o")]
+position = Vector2(0, 9)
