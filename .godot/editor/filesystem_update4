@@ -1,0 +1,9 @@
+res://Scripts/Enemy.cs
+res://Scripts/Player.cs
+res://Scripts/PopCorn.cs
+res://Scripts/Shoot.cs
+res://Scripts/Spotlight.cs
+res://Scripts/Main.cs
+res://Scripts/Signal.cs
+res://Scenes/Main/PopCorn.tscn
+res://Scenes/Main/Shoot.tscn

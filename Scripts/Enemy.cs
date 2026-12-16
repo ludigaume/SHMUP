@@ -7,41 +7,36 @@ using System.Runtime.InteropServices.JavaScript;
 
 namespace Com.IsartDigital.ShmupProto.InGame {
 	
-	public partial class Enemy : PopCorn
-	{
-		#region Export
-		[Export] Marker2D shootPosition;
-		[Export] VisibleOnScreenNotifier2D visibleOnScreen;
-        [Export] float TimeInLightToBeKill = 1f;
-		#endregion
-
-		#region Private
+	public partial class Enemy : Area2D
+    {
+		
+        [Export] private float timeInLightToBeKill = 1f;
 		private Main main;
         private float shootSpeed = 400f;
 		private float shootX = 0f;
 		private float shootSpace = 200f;
         private float timeToshoot = 0f;
         private float timeInLight = 0f;
-		private float timeBetweenShoot = 2f;
-        private bool hasEnterScreen = false;
+        private float timeBetweenShoot = 2f;
         private bool isInLight = false;
         protected bool canBeKilled = false;
         private Sprite2D rendererLight;
-
-        #endregion
-
-        #region public
-
-        #endregion
-
+        private Marker2D shootPosition;
+        protected const int InitialSpeed = 150;
+        protected float speed;
+        protected int healPoint = 1;
+        protected bool hasEnterScreen = false;
+        protected VisibleOnScreenNotifier2D visibleOnScreen;
 
         public override void _Ready()
 		{
 			base._Ready();
-			main = Main.GetInstance();
-            rendererLight = (Sprite2D)GetNode("RendererLight");
+            visibleOnScreen = GetNode<VisibleOnScreenNotifier2D>("VisibleOnScreen");
             visibleOnScreen.ScreenEntered += VisibleOnScreen_ScreenEntered;
+            main = Main.GetInstance();
+            rendererLight = (Sprite2D)GetNode("RendererLight");
 			healPoint = 3;
+            shootPosition = GetNode<Marker2D>("Marker2D");
 			shootX = shootPosition.GlobalPosition.X;
             AreaEntered += Enemy_AreaEntered;
             AreaExited += Enemy_AreaExited;
@@ -61,44 +56,51 @@ namespace Com.IsartDigital.ShmupProto.InGame {
                 isInLight = true;
             }
         }
-        private void VisibleOnScreen_ScreenEntered()
+        protected void VisibleOnScreen_ScreenEntered()
         {
             hasEnterScreen = true;
-			GD.Print("Hello");
         }
 
         public override void _Process(double pDelta)
 		{
-            float ldelta = (float)pDelta;
-			base._Process(ldelta);
-			shootX += shootSpeed* ldelta;
-			timeToshoot += ldelta;
+            float lDelta = (float)pDelta;
+			base._Process(lDelta);
+            Position += Vector2.Left * InitialSpeed * lDelta;
+            shootX += shootSpeed* lDelta;
+			timeToshoot += lDelta;
 
-            
+            Shoot(lDelta);
+		}
 
+        private void Shoot( float pDelta)
+        {
             if (isInLight && !canBeKilled)
             {
-                timeInLight += ldelta;
-                if(timeInLight > TimeInLightToBeKill)
+                timeInLight += pDelta;
+                if (timeInLight > timeInLightToBeKill)
                 {
                     canBeKilled = true;
                     rendererLight.Visible = false;
                 }
             }
 
-            if (shootX > shootPosition.GlobalPosition.X + shootSpace &&hasEnterScreen&& timeToshoot>timeBetweenShoot)
-			{
-				timeToshoot = 0;
-				shootX += shootPosition.GlobalPosition.X;
-				Shoot lShoot = GD.Load<PackedScene>("res://Scenes/Main/Shoot.tscn").Instantiate() as Shoot;
-				lShoot.Position = shootPosition.GlobalPosition;
-				lShoot.ShootEnemy = true;
-				lShoot.Velocity = Vector2.Left;
-                main.GetNode("ShootContainer").AddChild(lShoot);
+            if (shootX > shootPosition.GlobalPosition.X + shootSpace && hasEnterScreen && timeToshoot > timeBetweenShoot)
+            {
+                timeToshoot = 0;
+                shootX += shootPosition.GlobalPosition.X;
+                CreateShoot();
             }
-		}
+        }
+        private void CreateShoot()
+        {
+            Shoot lShoot = GD.Load<PackedScene>("res://Scenes/Main/Shoot.tscn").Instantiate() as Shoot;
+            lShoot.Position = shootPosition.GlobalPosition;
+            lShoot.VelocitySet(Vector2.Left);
+            lShoot.ShootEnemySet(true);
+            main.GetNode("ShootContainer").AddChild(lShoot);
+        }
 
-        public override void EnemyHit()
+        public virtual void EnemyHit()
         {
             if (canBeKilled)
             {

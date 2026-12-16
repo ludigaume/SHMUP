@@ -7,7 +7,6 @@ namespace Com.IsartDigital.ShmupProto.InGame {
 	
 	public partial class Spotlight : Area2D
 	{
-
         private Vector2 screenSize;
         private float velocity;
         private int speed = 50;

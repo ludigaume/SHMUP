@@ -6,42 +6,35 @@ using System.Runtime.CompilerServices;
 
 namespace Com.IsartDigital.ShmupProto.InGame {
 	
-	public partial class PopCorn : Area2D
+	public partial class PopCorn : Enemy
 	{
-        #region Export
-		#endregion
-
-		#region Private
-		protected const int InitialSpeed = 150;
-        protected float speed;
-        protected int healPoint = 1;
-        #endregion
-
-        #region public
-
-        #endregion
-
-
         public override void _Ready()
 		{
-		}
+			visibleOnScreen = GetNode<VisibleOnScreenNotifier2D>("VisibleOnScreen");
+            visibleOnScreen.ScreenEntered += VisibleOnScreen_ScreenEntered;
+        }
 
         public override void _Process(double pDelta)
 		{
-			float lDelta = (float)pDelta;
-			Position += Vector2.Left *InitialSpeed* lDelta;
-		}
+            float lDelta = (float)pDelta;
+            Position += Vector2.Left * InitialSpeed * lDelta;
+        }
 
 		protected override void Dispose(bool pDisposing)
 		{
 		}
-        public virtual void EnemyHit()
+
+        public override void EnemyHit()
         {
-			--healPoint;
-			if(healPoint == 0)
-			{
-				QueueFree();
-			}
+            if (hasEnterScreen)
+            {
+                --healPoint;
+                if (healPoint == 0)
+                {
+                    QueueFree();
+                }
+            }
+
         }
     }
 }

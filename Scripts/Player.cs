@@ -8,18 +8,18 @@ namespace Com.IsartDigital.ShmupProto.InGame {
 	
 	public partial class Player : Area2D
 	{
-		[Export] float shootSpace = 100;
-        float shootSpeed = 400;
-        float shootX;
-		Vector2 Velocity;
-        Main Main;
-		int speed = 250;
-		bool up,down,left,right,space = false;
-		private const float TimeBetweenShoot = 0.25f;
-		private float Time=0;
-		Marker2D markerShoot;
+		[Export] private float ShootSpace = 100;
+        [Export] private float TimeBetweenShoot = 0.25f;
+        [Export] private float shootSpeed = 400;
+        [Export] private int speed = 250;
+        private int levelShoot = 1;
+        private float shootX;
+		private Vector2 velocity;
+        private Main main;
+		private bool up,down,left,right,space = false;
+		private float time=0;
+		private Marker2D markerShoot;
         private static Player instance;
-		
 
         private Player() : base()
         {
@@ -32,6 +32,7 @@ namespace Com.IsartDigital.ShmupProto.InGame {
 
             instance = this;
         }
+
         static public Player GetInstance()
         {
             if (instance == null) instance = (Player)GD.Load<PackedScene>("res://Scenes/Main/Player.tscn").Instantiate();
@@ -43,61 +44,61 @@ namespace Com.IsartDigital.ShmupProto.InGame {
 			markerShoot = GetNode("Marker2D") as Marker2D;
         }
 
-
-
 		public override void _Process(double pDelta)
 		{
 			float lDelta = (float)pDelta;
-			Time += lDelta;
-			Movement();
+			time += lDelta;
 			shootX += shootSpeed*lDelta;
-			Position += Velocity*lDelta*speed;
+			Position += velocity*lDelta*speed;
 		}
 
-		private void Movement()
+        public override void _Input(InputEvent @event)
+        {
+            up = Input.IsActionPressed("Up");
+            down = Input.IsActionPressed("Down");
+            left = Input.IsActionPressed("Left");
+            right = Input.IsActionPressed("Right");
+            space = Input.IsActionPressed("Shoot");
+            velocity = Vector2.Zero;
+
+            if (up)
+            {
+                velocity += Vector2.Up;
+            }
+            if (down)
+            {
+                velocity += Vector2.Down;
+            }
+            if (left)
+            {
+                velocity += Vector2.Left;
+            }
+            if (right)
+            {
+                velocity += Vector2.Right;
+            }
+            if (space && time > TimeBetweenShoot && shootX > markerShoot.GlobalPosition.X + ShootSpace)
+            {
+                Shoot();
+            }
+        }
+		private void Shoot()
 		{
-			up = Input.IsActionPressed("Up");
-			down = Input.IsActionPressed("Down");
-			left = Input.IsActionPressed("Left");
-			right = Input.IsActionPressed("Right");
-			space = Input.IsActionPressed("Shoot");
-			Velocity = Vector2.Zero;
+            shootX = markerShoot.GlobalPosition.X;
+            time = 0;
+            CreateShoot(markerShoot.Position);
+        }
 
-			
-			if (up)
-			{
-				Velocity += Vector2.Up;
-			}
-			if (down)
-			{
-				Velocity += Vector2.Down;
-			}
-			if (left)
-			{
-				Velocity += Vector2.Left;
-			}
-			if (right)
-			{
-				Velocity += Vector2.Right;
-			}
-			if (space && Time > TimeBetweenShoot&& shootX > markerShoot.GlobalPosition.X+shootSpace)
-			{
-				shootX = markerShoot.GlobalPosition.X;
-				Time = 0;
-				Shoot lShoot =GD.Load<PackedScene>("res://Scenes/Main/Shoot.tscn").Instantiate() as Shoot;
-				lShoot.Position = markerShoot.GlobalPosition;
-				GetParent().GetNode("ShootContainer").AddChild(lShoot);
-			}
-		}
-
-
+        private void CreateShoot(Vector2 pPosition)
+        {
+            Shoot lShoot = GD.Load<PackedScene>("res://Scenes/Main/Shoot.tscn").Instantiate() as Shoot;
+            lShoot.Position = pPosition;
+            GetParent().GetNode("ShootContainer").AddChild(lShoot);
+        }
 
 		protected override void Dispose(bool pDisposing)
 		{
 
 		}
-
-
-
 	}
 }
